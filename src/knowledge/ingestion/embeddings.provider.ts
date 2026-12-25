@@ -38,6 +38,8 @@ export const embeddingsProvider: Provider = {
     new OpenAIEmbeddings({
       // 指定使用的向量模型名称
       model: config.get("EMBEDDING_MODEL", { infer: true }),
+      // 网关限制单次请求最多 20 条输入，小于默认的 512，避免 batch size 报错
+      batchSize: 10,
       // 向量服务鉴权密钥（与对话模型共用 OPENAI_API_KEY）
       apiKey: config.get("OPENAI_API_KEY", { infer: true }),
       configuration: {

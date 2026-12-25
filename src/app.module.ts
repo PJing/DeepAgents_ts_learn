@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { CatsModule } from './cats/cats.module.js';
+import { KnowledgeModule } from './knowledge/knowledge.module.js';
 import { ConfigModule } from '@nestjs/config';
 import configuration from './config/configuration.js';
 
@@ -12,6 +13,7 @@ import configuration from './config/configuration.js';
       load: [configuration],
     }),
     CatsModule,
+    KnowledgeModule,
   ],
   controllers: [AppController],
   providers: [AppService],
